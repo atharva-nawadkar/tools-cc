@@ -23,6 +23,7 @@ RUN apt-get update && apt-get install -y curl && apt-get clean && rm -rf /var/li
 RUN mkdir -p app gunicorn documents scripts alembic generated_documents document_storage
 
 COPY --from=builder /opt/venv /opt/venv
+COPY config.yaml ./
 COPY app ./app/
 COPY gunicorn ./gunicorn/
 COPY utils ./utils/

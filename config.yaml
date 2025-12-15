@@ -1,0 +1,79 @@
+# Application Configuration
+# Environment variables can override any value here
+
+# Default environment (can be overridden with APP_ENV)
+default_environment: development
+
+# Environment-specific configurations
+environments:
+  development:
+    keycloak:
+      server_url: http://localhost:8080
+      realm: supervity-rag
+      client_id: rag-backend
+      client_secret: ""  # Set via env var KEYCLOAK_CLIENT_SECRET
+      verify_ssl: false  # Only for dev
+      
+    rag:
+      gcs_bucket_name: dev-rag-bucket
+      gcp_project_id: your-dev-project-id
+      gcp_location: global
+      gemini_location: us-central1
+      gemini_model: gemini-1.5-flash-001
+      default_data_store_id: null  # Optional
+      max_file_size_mb: 10
+      allowed_file_types:
+        - pdf
+        - txt
+        - docx
+        - xlsx
+        - pptx
+      
+    # Future microservices can add sections here
+    # analytics:
+    #   enabled: false
+    
+  test:
+    keycloak:
+      server_url: http://localhost:8080
+      realm: supervity-rag
+      client_id: rag-backend
+      client_secret: ""
+      verify_ssl: false
+      
+    rag:
+      gcs_bucket_name: test-rag-bucket
+      gcp_project_id: test-project
+      gcp_location: global
+      gemini_location: us-central1
+      gemini_model: gemini-1.5-flash-001
+      default_data_store_id: null
+      max_file_size_mb: 5
+      allowed_file_types:
+        - pdf
+        - txt
+  
+  production:
+    keycloak:
+      server_url: https://keycloak.your-domain.com
+      realm: supervity-rag
+      client_id: rag-backend
+      client_secret: ""  # Set via env var KEYCLOAK_CLIENT_SECRET
+      verify_ssl: true
+      
+    rag:
+      gcs_bucket_name: prod-rag-bucket  # Override with GCS_BUCKET_NAME env var
+      gcp_project_id: prod-project-id   # Override with GCP_PROJECT_ID env var
+      gcp_location: global
+      gemini_location: us-central1
+      gemini_model: gemini-1.5-flash-001
+      default_data_store_id: null
+      max_file_size_mb: 50
+      allowed_file_types:
+        - pdf
+        - txt
+        - docx
+        - xlsx
+        - pptx
+        - html
+
